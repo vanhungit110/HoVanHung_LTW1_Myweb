@@ -3,5 +3,8 @@
     <a href="index.php?page=category" class="list-group-item list-group-item-action">Quản lý danh mục</a>
     <a href="index.php?page=brand" class="list-group-item list-group-item-action">Quản lý thương hiệu</a>
     <a href="index.php?page=product" class="list-group-item list-group-item-action">Quản lý sản phẩm</a>
-    <a href="index.php?page=user" class="list-group-item list-group-item-action">Quản lý người dùng</a>
+    <a href="index.php?page=order" class="list-group-item list-group-item-action">Quản lý đơn hàng</a>
+    <?php if (($_SESSION["user"]["role"] ?? "") === "admin"): ?>
+        <a href="index.php?page=user" class="list-group-item list-group-item-action">Quản lý người dùng</a>
+    <?php endif; ?>
 </div>

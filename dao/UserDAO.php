@@ -44,6 +44,22 @@ class UserDAO
         return $u;
     }
 
+    public function findByUsernameOrEmail(string $login): ?User
+    {
+        $stmt = $this->conn->prepare("SELECT * FROM users WHERE username = :login OR email = :login LIMIT 1");
+        $stmt->execute(["login" => $login]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$row) return null;
+        $u = new User($row["fullname"], $row["username"], $row["email"]);
+        $u->id = (int)$row["id"];
+        $u->passwordHash = $row["password_hash"];
+        $u->phone = $row["phone"];
+        $u->address = $row["address"];
+        $u->role = $row["role"];
+        $u->status = (int)$row["status"];
+        return $u;
+    }
+
     public function insert(User $user): bool
     {
         $sql = "INSERT INTO users (fullname, username, email, password_hash, phone, address, role, status)
